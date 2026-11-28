@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillUp | Батьківський навігатор</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Підключення спільних скриптів -->
+    <script src="common.js" defer></script>
+
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-dark: #4338CA;
+            --teal: #0d9488;
+            --bg-gradient: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 40%, #F3E8FF 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-border: #E2E8F0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --nav-bg: #ffffff;
+            --box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        [data-theme="dark"] {
+            --primary: #818CF8;
+            --primary-dark: #6366F1;
+            --teal: #2DD4BF;
+            --bg-gradient: linear-gradient(135deg, #0F172A 0%, #1E1B4B 50%, #0F172A 100%);
+            --card-bg: rgba(30, 41, 59, 0.88);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --nav-bg: #1E293B;
+            --box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; transition: background 0.3s, color 0.3s; }
+        body { background: var(--bg-gradient); min-height: 100vh; color: var(--text-main); display: flex; flex-direction: column; line-height: 1.6; }
+        
+        nav {
+            background: var(--nav-bg);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+        nav a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.95rem; opacity: 0.85; transition: opacity 0.2s, color 0.2s; }
+        nav a:hover, nav a.active { color: var(--teal); opacity: 1; }
+
+        .theme-toggle {
+            background: none;
+            border: 1.5px solid var(--text-muted);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            margin-left: 10px;
+        }
+        .theme-toggle:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+            transform: scale(1.05);
+        }
+
+        header { text-align: center; padding: 2.5rem 1rem 1.5rem 1rem; }
+        header h1 { font-size: 2.2rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 0.4rem; }
+        header p { color: var(--text-muted); font-size: 1.05rem; }
+
+        .container { max-width: 900px; margin: 0 auto 3rem auto; padding: 0 1rem; flex: 1; width: 100%; }
+        
+        .advice-card {
+            background: var(--card-bg); border-radius: 16px; border: 1.5px solid var(--card-border);
+            padding: 2rem; margin-bottom: 1.5rem; box-shadow: var(--box-shadow);
+        }
+        .advice-card h3 { color: var(--teal); font-size: 1.25rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
+        .advice-card p { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 1rem; }
+
+        .quote-box {
+            background: rgba(13, 148, 136, 0.08); border-left: 4px solid var(--teal); padding: 1.25rem; border-radius: 0 12px 12px 0;
+            margin: 1.25rem 0; font-style: italic; color: var(--text-main); font-size: 0.96rem; border: 1px solid var(--card-border); border-left-width: 4px;
+        }
+        .quote-author {
+            display: block; text-align: right; font-style: normal; font-weight: 700; font-size: 0.85rem; color: var(--teal); margin-top: 0.5rem;
+        }
+
+        .checklist { list-style: none; margin-top: 1rem; }
+        .checklist li { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); font-size: 0.95rem; }
+        .checklist i { color: var(--teal); margin-top: 4px; }
+
+        footer { text-align: center; padding: 1.5rem; background: var(--nav-bg); color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid rgba(100,100,100,0.1); margin-top: auto; }
+    </style>
+</head>
+<body data-theme="light">
+
+    <nav>
+        <a href="index.html">Головна</a>
+        <a href="quest.html">Profi-Quest</a>
+        <a href="test.html">Експрес-тест</a>
+        <a href="future-jobs.html">Професії майбутнього</a>
+        <a href="parents.html" class="active">Батькам</a>
+        <a href="resources.html">Корисні ресурси</a>
+        <a href="myths.html">Міфи і факти</a>
+        <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Змінити тему оформлення">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+    </nav>
+
+    <header>
+        <h1>Батьківський навігатор</h1>
+        <p>Психологічні поради, мудрі поради експертів та практична підтримка старшокласників</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="advice-card">
+            <h3><i class="fa-solid fa-comments"></i> 1. Мистецтво слухати без оцінок</h3>
+            <p>Часто батьки сприймають розмову про майбутнє як лекцію. Спробуйте змінити підхід: станьте активним слухачем. Замість «Ти маєш вступати туди бо там перспективи» запитайте: «Що саме тебе найбільше приваблює в цій справі?».</p>
+            
+            <div class="quote-box">
+                «Головне завдання батьків полягає не в тому, щоб вказати дитині єдино правильний шлях, а в тому, щоб допомогти їй повірити у власні сили на обраній дорозі.»
+                <span class="quote-author">— Василь Сухомлинський, український педагог</span>
+            </div>
+        </div>
+
+        <div class="advice-card">
+            <h3><i class="fa-solid fa-scale-balanced"></i> 2. Баланс між мріями дитини та реальністю</h3>
+            <p>Підлітки бувають максималістами. Якщо мета здається занадто амбітною або нереалістичною, не розбивайте її критеріями «це не для тебе». Допоможіть розбити велику мету на невеликі досяжні кроки та проміжні орієнтири.</p>
+            
+            <div class="quote-box">
+                «Діти не слухають наших повчань, вони дивляться на наші вчинки. Покажіть їм приклад того, як ви самі вчитеся протягом усього життя.»
+                <span class="quote-author">— Ерік Еріксон, психолог</span>
+            </div>
+        </div>
+
+        <div class="advice-card">
+            <h3><i class="fa-solid fa-shield-heart"></i> 3. Зниження рівня тривоги перед НМТ</h3>
+            <p>Екзамени — це лише етап, а не вирок усьому життю. Поясніть дитині, що бал НМТ не визначає її цінність як особистості. Здоров'я, психологічний спокій та міцний сон завжди важливіші за будь-які бали.</p>
+        </div>
+
+        <div class="advice-card">
+            <h3><i class="fa-solid fa-list-check"></i> Покроковий чеклист підтримки для батьків</h3>
+            <ul class="checklist">
+                <li><i class="fa-solid fa-circle-check"></i> Організуйте комфортне місце для навчання та відпочинку вдома.</li>
+                <li><i class="fa-solid fa-circle-check"></i> Досліджуйте разом сучасні можливості: коледжі, університети, онлайн-академії та курси.</li>
+                <li><i class="fa-solid fa-circle-check"></i> Святкуйте навіть маленькі перемоги дитини на шляху підготовки до вступу.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        Вихренко Ірина, Умань, 2026 рік
+    </footer>
+
+</body>
+</html>
